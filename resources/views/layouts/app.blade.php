@@ -10,6 +10,14 @@
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0c2333">
 
+    <!-- Early Theme Detection & Application (Prevents FOUC) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('nuredin_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -113,6 +121,38 @@
             clockEl.textContent = `${hours}:${minutes} ${ampm}`;
         }
         setInterval(updateClock, 30000);
+
+        // Theme Toggle Controller (Light <-> Dark)
+        function updateThemeToggleUI(theme) {
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            const btn = document.getElementById('themeToggleBtn');
+            if (!icon || !label) return;
+
+            if (theme === 'dark') {
+                icon.className = 'bi bi-sun-fill text-warning fs-6';
+                label.textContent = 'Light Mode';
+                if (btn) btn.title = 'Switch to Daytime Light Mode';
+            } else {
+                icon.className = 'bi bi-moon-stars-fill text-warning fs-6';
+                label.textContent = 'Dark Mode';
+                if (btn) btn.title = 'Switch to Evening Dark Mode';
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            localStorage.setItem('nuredin_theme', nextTheme);
+            updateThemeToggleUI(nextTheme);
+        }
+
+        // Initialize toggle button state on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            updateThemeToggleUI(currentTheme);
+        });
     </script>
 
     @stack('scripts')

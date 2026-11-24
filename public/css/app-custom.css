@@ -334,3 +334,287 @@ body {
         margin-left: 0;
     }
 }
+
+/* ==========================================================================
+   DARK MODE STYLES & THEME OVERRIDES
+   ========================================================================== */
+[data-theme="dark"] {
+    --brand-dark: #050d1a;
+    --sidebar-bg: #071522;
+    --sidebar-hover: #0d2338;
+    --sidebar-active: #13334e;
+    --body-bg: #0b131e;
+    --surface-white: #121e2d;
+    --border-color: #1e2f42;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+}
+
+[data-theme="dark"] body {
+    background-color: var(--body-bg);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] #sidebar-wrapper {
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .topbar {
+    background-color: var(--surface-white);
+    border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .topbar-date {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .content-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .card {
+    background-color: var(--surface-white);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .content-card-header {
+    background-color: #152438;
+    border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .content-card-title {
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .stat-title {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .stat-value {
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .stat-subtitle {
+    color: var(--text-secondary);
+}
+
+/* Dark Mode Tables */
+[data-theme="dark"] .table {
+    color: #e2e8f0;
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .table> :not(caption)>*>* {
+    background-color: transparent;
+    border-bottom-color: var(--border-color);
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .table-light,
+[data-theme="dark"] thead.table-light {
+    background-color: #16253a !important;
+    color: #94a3b8 !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] thead.table-light th {
+    background-color: #16253a !important;
+    color: #cbd5e1 !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .table-hover>tbody>tr:hover>* {
+    background-color: #16273b !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .table-bordered {
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .table-bordered td,
+[data-theme="dark"] .table-bordered th {
+    border-color: var(--border-color);
+}
+
+/* Dark Mode Forms & Inputs */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: #152335;
+    border-color: #24374d;
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: #182a40;
+    border-color: var(--brand-gold);
+    color: #ffffff;
+    box-shadow: 0 0 0 0.25rem rgba(245, 158, 11, 0.2);
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: #64748b;
+}
+
+[data-theme="dark"] .input-group-text {
+    background-color: #192a40;
+    border-color: #24374d;
+    color: #94a3b8;
+}
+
+/* Dark Mode Dropdowns & Modals */
+[data-theme="dark"] .dropdown-menu {
+    background-color: #121e2d;
+    border-color: var(--border-color);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .dropdown-header {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus {
+    background-color: #1c3048;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .dropdown-divider {
+    border-top-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: #121e2d;
+    color: #f1f5f9;
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Utilities in Dark Mode */
+[data-theme="dark"] .bg-light {
+    background-color: #162438 !important;
+}
+
+[data-theme="dark"] .bg-white {
+    background-color: #121e2d !important;
+}
+
+[data-theme="dark"] .text-dark {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .text-muted {
+    color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .text-secondary {
+    color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .border,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .border-end,
+[data-theme="dark"] .border-start {
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .btn-light {
+    background-color: #18273b;
+    border-color: #253950;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .btn-light:hover {
+    background-color: #1f334d;
+    border-color: #314b68;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .btn-outline-secondary {
+    color: #cbd5e1;
+    border-color: #3b506a;
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover {
+    background-color: #1f334d;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .alert-light {
+    background-color: #152438;
+    border-color: var(--border-color);
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] footer {
+    background-color: #0d1724 !important;
+    border-top-color: var(--border-color) !important;
+    color: #94a3b8 !important;
+}
+
+/* Dark Mode POS Screen */
+[data-theme="dark"] .product-card {
+    background-color: #121e2d !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .product-card:hover {
+    background-color: #18293e !important;
+    border-color: var(--brand-gold) !important;
+}
+
+[data-theme="dark"] .cart-items-container {
+    background-color: #0e1724;
+}
+
+[data-theme="dark"] .cart-item-row {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .cart-item-row:hover {
+    background-color: #152438;
+}
+
+/* Dark Mode Nav Tabs */
+[data-theme="dark"] .nav-tabs {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .nav-tabs .nav-link {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link:hover {
+    border-color: transparent transparent var(--border-color);
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link.active {
+    background-color: #121e2d;
+    border-color: var(--border-color) var(--border-color) #121e2d;
+    color: var(--brand-gold);
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.05);
+}

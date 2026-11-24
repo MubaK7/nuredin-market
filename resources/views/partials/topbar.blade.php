@@ -17,6 +17,12 @@
             <span id="connectivity-label">Online</span>
         </div>
 
+        <!-- Dark / Light Theme Toggle -->
+        <button type="button" class="btn btn-sm btn-light border d-flex align-items-center gap-2 shadow-sm px-2 theme-toggle-btn" id="themeToggleBtn" title="Toggle Light / Dark Mode" onclick="toggleTheme()">
+            <i class="bi bi-moon-stars-fill text-warning fs-6" id="themeIcon"></i>
+            <span class="d-none d-md-inline small fw-semibold" id="themeLabel">Dark Mode</span>
+        </button>
+
         <!-- Quick POS Shortcut -->
         <a href="{{ route('pos.index') }}" class="btn btn-warning btn-sm fw-bold px-3 d-flex align-items-center gap-2 shadow-sm">
             <i class="bi bi-cart-fill"></i>
