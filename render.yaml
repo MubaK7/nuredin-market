@@ -1,0 +1,37 @@
+# Render Blueprint Specification for Nuredin Mini Market Management System
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: nuredin-market
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /login
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: "Nuredin Mini Market"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: error
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_DRIVER
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+    disk:
+      name: market-database
+      mountPath: /var/www/html/database
+      sizeGB: 1

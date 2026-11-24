@@ -1,0 +1,13 @@
+vendor/
+node_modules/
+.git/
+.github/
+.idea/
+.vscode/
+.env
+.phpunit.result.cache
+storage/logs/*.log
+storage/app/backups/*
+tests/
+Start-Nuredin-Market.bat
+Backup-Database.bat
