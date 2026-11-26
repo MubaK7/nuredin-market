@@ -1,25 +1,25 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard')
+@section('title', __('app.nav.dashboard'))
 
 @section('content')
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
     <div>
-        <h3 class="fw-bold mb-1 text-dark">Business Overview</h3>
-        <p class="text-secondary small mb-0">Live operations, inventory status, and financial results for today.</p>
+        <h3 class="fw-bold mb-1 text-dark">{{ __('app.dashboard.business_overview') }}</h3>
+        <p class="text-secondary small mb-0">{{ __('app.dashboard.overview_subtitle') }}</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a href="{{ route('pos.index') }}" class="btn btn-warning fw-bold d-flex align-items-center gap-2 shadow-sm">
             <i class="bi bi-cart-plus-fill"></i>
-            <span>Start New Sale</span>
+            <span>{{ __('app.dashboard.start_sale') }}</span>
         </a>
         <a href="{{ route('products.create') }}" class="btn btn-outline-dark fw-semibold d-flex align-items-center gap-2">
             <i class="bi bi-plus-circle"></i>
-            <span>Add Product</span>
+            <span>{{ __('app.dashboard.add_product') }}</span>
         </a>
         <a href="{{ route('expenses.create') }}" class="btn btn-outline-danger fw-semibold d-flex align-items-center gap-2">
             <i class="bi bi-cash-stack"></i>
-            <span>Record Expense</span>
+            <span>{{ __('app.dashboard.record_expense') }}</span>
         </a>
     </div>
 </div>
@@ -31,7 +31,7 @@
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <div class="stat-title">Today's Sales</div>
+                    <div class="stat-title">{!! __('app.dashboard.todays_sales') !!}</div>
                     <div class="stat-value text-primary">
                         <span class="fs-5 fw-normal text-muted">ETB</span> {{ number_format($todaySalesTotal, 2) }}
                     </div>
@@ -41,7 +41,7 @@
                 </div>
             </div>
             <div class="stat-subtitle d-flex align-items-center justify-content-between">
-                <span><i class="bi bi-receipt me-1"></i> {{ $todayTransactionsCount }} completed orders</span>
+                <span><i class="bi bi-receipt me-1"></i> {{ $todayTransactionsCount }} {{ __('app.dashboard.completed_orders') }}</span>
                 <span class="badge bg-light text-dark border">Live</span>
             </div>
         </div>
@@ -52,7 +52,7 @@
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <div class="stat-title">Est. Gross Profit</div>
+                    <div class="stat-title">{{ __('app.dashboard.est_gross_profit') }}</div>
                     <div class="stat-value text-success">
                         <span class="fs-5 fw-normal text-muted">ETB</span> {{ number_format($estimatedGrossProfit, 2) }}
                     </div>
@@ -62,7 +62,7 @@
                 </div>
             </div>
             <div class="stat-subtitle text-muted">
-                <i class="bi bi-info-circle me-1"></i> Sales minus actual product cost
+                <i class="bi bi-info-circle me-1"></i> {{ __('app.dashboard.gross_profit_desc') }}
             </div>
         </div>
     </div>
@@ -72,7 +72,7 @@
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <div class="stat-title">Today's Expenses</div>
+                    <div class="stat-title">{!! __('app.dashboard.todays_expenses') !!}</div>
                     <div class="stat-value text-danger">
                         <span class="fs-5 fw-normal text-muted">ETB</span> {{ number_format($todayExpenses, 2) }}
                     </div>
@@ -82,7 +82,7 @@
                 </div>
             </div>
             <div class="stat-subtitle text-muted">
-                <span>Recorded shop operating expenses</span>
+                <span>{{ __('app.dashboard.expenses_desc') }}</span>
             </div>
         </div>
     </div>
@@ -92,7 +92,7 @@
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <div class="stat-title">Net Operating Result</div>
+                    <div class="stat-title">{{ __('app.dashboard.net_result') }}</div>
                     <div class="stat-value {{ $netOperatingResult >= 0 ? 'text-success' : 'text-danger' }}">
                         <span class="fs-5 fw-normal text-muted">ETB</span> {{ number_format($netOperatingResult, 2) }}
                     </div>
@@ -358,7 +358,22 @@
         const chartSalesData = @json($chartSalesData);
         const chartProfitData = @json($chartProfitData);
 
-        new Chart(ctx, {
+        function getThemeConfig(theme) {
+            const isDark = theme === 'dark';
+            return {
+                gridColor: isDark ? 'rgba(31, 47, 74, 0.7)' : '#e2e8f0',
+                textColor: isDark ? '#94a3b8' : '#64748b',
+                salesBg: isDark ? 'rgba(56, 189, 248, 0.85)' : 'rgba(14, 116, 144, 0.85)',
+                salesBorder: isDark ? '#38bdf8' : '#0e7490',
+                profitBg: 'rgba(245, 158, 11, 0.85)',
+                profitBorder: '#f59e0b'
+            };
+        }
+
+        const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        let cfg = getThemeConfig(initialTheme);
+
+        const salesChart = new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: chartDates,
@@ -366,8 +381,8 @@
                     {
                         label: 'Total Sales (ETB)',
                         data: chartSalesData,
-                        backgroundColor: 'rgba(14, 116, 144, 0.85)',
-                        borderColor: '#0e7490',
+                        backgroundColor: cfg.salesBg,
+                        borderColor: cfg.salesBorder,
                         borderRadius: 6,
                         borderWidth: 1,
                         barPercentage: 0.65,
@@ -375,8 +390,8 @@
                     {
                         label: 'Net Result (ETB)',
                         data: chartProfitData,
-                        backgroundColor: 'rgba(245, 158, 11, 0.85)',
-                        borderColor: '#f59e0b',
+                        backgroundColor: cfg.profitBg,
+                        borderColor: cfg.profitBorder,
                         borderRadius: 6,
                         borderWidth: 1,
                         barPercentage: 0.65,
@@ -391,6 +406,7 @@
                         position: 'top',
                         labels: {
                             font: { family: 'system-ui', size: 12 },
+                            color: cfg.textColor,
                             usePointStyle: true,
                             boxWidth: 8
                         }
@@ -414,21 +430,38 @@
                     y: {
                         beginAtZero: true,
                         ticks: {
+                            color: cfg.textColor,
                             callback: function(value) {
                                 return 'ETB ' + value.toLocaleString();
                             }
                         },
                         grid: {
-                            color: '#f1f5f9'
+                            color: cfg.gridColor
                         }
                     },
                     x: {
+                        ticks: {
+                            color: cfg.textColor
+                        },
                         grid: {
                             display: false
                         }
                     }
                 }
             }
+        });
+
+        window.addEventListener('themeChanged', function(e) {
+            const nextTheme = e.detail.theme;
+            const newCfg = getThemeConfig(nextTheme);
+
+            salesChart.data.datasets[0].backgroundColor = newCfg.salesBg;
+            salesChart.data.datasets[0].borderColor = newCfg.salesBorder;
+            salesChart.options.plugins.legend.labels.color = newCfg.textColor;
+            salesChart.options.scales.y.ticks.color = newCfg.textColor;
+            salesChart.options.scales.y.grid.color = newCfg.gridColor;
+            salesChart.options.scales.x.ticks.color = newCfg.textColor;
+            salesChart.update();
         });
     });
 </script>

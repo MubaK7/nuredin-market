@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Point of Sale (POS)')
+@section('title', __('app.nav.pos'))
 
 @section('content')
 <div class="row g-3">
@@ -11,14 +11,14 @@
                 <div class="row g-2">
                     <div class="col-12 col-md-7">
                         <div class="input-group input-group-lg">
-                            <span class="input-group-text bg-white"><i class="bi bi-search text-warning fs-5"></i></span>
-                            <input type="text" id="posProductSearch" class="form-control" placeholder="Search product name... (e.g. Cooking Oil, Coke, Milk)" autofocus autocomplete="off">
+                            <span class="input-group-text"><i class="bi bi-search text-warning fs-5"></i></span>
+                            <input type="text" id="posProductSearch" class="form-control" placeholder="{{ __('app.pos.search_placeholder') }}" autofocus autocomplete="off">
                             <button class="btn btn-outline-secondary d-none" type="button" id="clearSearchBtn"><i class="bi bi-x-lg"></i></button>
                         </div>
                     </div>
                     <div class="col-12 col-md-5">
                         <select id="posCategoryFilter" class="form-select form-select-lg">
-                            <option value="">All Categories</option>
+                            <option value="">{{ __('app.pos.all_categories') }}</option>
                             @foreach($categories as $cat)
                                 <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                             @endforeach
@@ -61,13 +61,13 @@
             <div class="content-card-header bg-dark text-white py-2 px-3">
                 <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
                     <i class="bi bi-cart4 text-warning"></i>
-                    <span>Counter Register</span>
+                    <span>{{ __('app.pos.counter_register') }}</span>
                 </h6>
                 <div class="d-flex align-items-center gap-2">
-                    <span id="offlineQueueBadge" class="badge bg-warning text-dark d-none py-1 px-2" style="cursor: pointer;" onclick="syncOfflineSales()" title="Click to sync offline transactions">
-                        <i class="bi bi-cloud-arrow-up me-1"></i> <span id="offlineQueueCount">0</span> Queued
+                    <span id="offlineQueueBadge" class="badge bg-warning text-dark d-none py-1 px-2" style="cursor: pointer;" onclick="syncOfflineSales()" title="{{ __('app.pos.sync_sales') }}">
+                        <i class="bi bi-cloud-arrow-up me-1"></i> <span id="offlineQueueCount">0</span> {{ __('app.pos.offline_queued') }}
                     </span>
-                    <button class="btn btn-sm btn-outline-light py-0 px-2 small" onclick="clearCart()">Clear</button>
+                    <button class="btn btn-sm btn-outline-light py-0 px-2 small" onclick="clearCart()">{{ __('app.pos.clear') }}</button>
                 </div>
             </div>
 
@@ -76,7 +76,7 @@
                 <div class="input-group input-group-sm">
                     <span class="input-group-text"><i class="bi bi-person"></i></span>
                     <select class="form-select" id="cartCustomer" onchange="onCustomerChange()">
-                        <option value="" data-debt="0" data-limit="0">Walk-in Customer (General)</option>
+                        <option value="" data-debt="0" data-limit="0">{{ __('app.pos.walk_in_customer') }}</option>
                         @foreach($customers as $c)
                             <option value="{{ $c->id }}" data-debt="{{ $c->current_debt }}" data-limit="{{ $c->credit_limit }}">
                                 {{ $c->name }} (Debt: ETB {{ number_format($c->current_debt, 2) }})
@@ -91,60 +91,60 @@
             <div class="cart-items-container p-2" id="cartItemsList" style="max-height: 260px; min-height: 180px; overflow-y: auto;">
                 <div class="text-center text-muted py-5" id="emptyCartMessage">
                     <i class="bi bi-bag-plus fs-1 text-secondary opacity-50 d-block mb-1"></i>
-                    <span class="small">Cart is empty. Click a product to add.</span>
+                    <span class="small">{{ __('app.pos.empty_cart') }}</span>
                 </div>
             </div>
 
             <!-- Cart Calculations & Checkout -->
             <div class="p-3 border-top bg-light">
                 <div class="d-flex justify-content-between text-secondary small mb-1">
-                    <span>Subtotal</span>
+                    <span>{{ __('app.pos.subtotal') }}</span>
                     <span class="fw-semibold text-dark" id="cartSubtotal">ETB 0.00</span>
                 </div>
                 
                 <!-- Discount Row -->
                 <div class="d-flex justify-content-between align-items-center text-secondary small mb-2">
                     <span class="d-flex align-items-center gap-1">
-                        <span>Discount (ETB)</span>
+                        <span>{{ __('app.pos.discount') }}</span>
                         <input type="number" step="0.01" min="0" id="cartDiscountInput" class="form-control form-control-sm text-end" style="width: 80px;" value="0" oninput="calculateTotals()">
                     </span>
                     <span id="cartDiscountTotal" class="text-danger fw-semibold">- ETB 0.00</span>
                 </div>
 
                 <div class="d-flex justify-content-between align-items-baseline border-top pt-2 mb-3">
-                    <span class="fw-bold fs-6">Grand Total</span>
+                    <span class="fw-bold fs-6">{{ __('app.pos.grand_total') }}</span>
                     <span class="fw-bold fs-3 text-primary" id="cartGrandTotal">ETB 0.00</span>
                 </div>
 
                 <!-- Payment Method Radio Buttons -->
                 <div class="mb-3">
-                    <label class="form-label small fw-bold text-secondary text-uppercase mb-1">Payment Method</label>
+                    <label class="form-label small fw-bold text-secondary text-uppercase mb-1">{{ __('app.pos.payment_method') }}</label>
                     <div class="btn-group w-100" role="group">
                         <input type="radio" class="btn-check" name="payment_method" id="pay_cash" value="cash" checked onchange="onPaymentMethodChange()">
-                        <label class="btn btn-outline-success btn-sm fw-bold" for="pay_cash"><i class="bi bi-cash me-1"></i>Cash</label>
+                        <label class="btn btn-outline-success btn-sm fw-bold" for="pay_cash"><i class="bi bi-cash me-1"></i>{{ __('app.pos.cash') }}</label>
 
                         <input type="radio" class="btn-check" name="payment_method" id="pay_telebirr" value="telebirr" onchange="onPaymentMethodChange()">
-                        <label class="btn btn-outline-info btn-sm fw-bold" for="pay_telebirr"><i class="bi bi-phone me-1"></i>Telebirr</label>
+                        <label class="btn btn-outline-info btn-sm fw-bold" for="pay_telebirr"><i class="bi bi-phone me-1"></i>{{ __('app.pos.telebirr') }}</label>
 
                         <input type="radio" class="btn-check" name="payment_method" id="pay_bank" value="bank_transfer" onchange="onPaymentMethodChange()">
-                        <label class="btn btn-outline-primary btn-sm fw-bold" for="pay_bank"><i class="bi bi-bank me-1"></i>Bank</label>
+                        <label class="btn btn-outline-primary btn-sm fw-bold" for="pay_bank"><i class="bi bi-bank me-1"></i>{{ __('app.pos.bank') }}</label>
 
                         <input type="radio" class="btn-check" name="payment_method" id="pay_credit" value="credit" onchange="onPaymentMethodChange()">
-                        <label class="btn btn-outline-danger btn-sm fw-bold" for="pay_credit"><i class="bi bi-clock me-1"></i>Credit</label>
+                        <label class="btn btn-outline-danger btn-sm fw-bold" for="pay_credit"><i class="bi bi-clock me-1"></i>{{ __('app.pos.credit') }}</label>
                     </div>
                 </div>
 
                 <!-- Dynamic Cash Drawer Calculation (when Cash is selected) -->
                 <div id="cashDetailsBox" class="mb-3 p-2 border rounded-3 bg-white">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                        <small class="fw-semibold text-secondary">Amount Tendered:</small>
+                        <small class="fw-semibold text-secondary">{{ __('app.pos.amount_tendered') }}:</small>
                         <div class="input-group input-group-sm" style="width: 140px;">
                             <span class="input-group-text">ETB</span>
                             <input type="number" step="0.01" min="0" id="cashTenderedInput" class="form-control text-end fw-bold" oninput="calculateChange()">
                         </div>
                     </div>
                     <div class="d-flex justify-content-between align-items-center pt-1 border-top">
-                        <small class="fw-semibold text-secondary">Change Returned:</small>
+                        <small class="fw-semibold text-secondary">{{ __('app.pos.change_due') }}:</small>
                         <span class="fw-bold text-success" id="changeAmountDisplay">ETB 0.00</span>
                     </div>
                 </div>
@@ -160,7 +160,7 @@
                 <!-- Checkout Button -->
                 <button class="btn btn-warning w-100 py-3 fw-bold fs-6 shadow d-flex align-items-center justify-content-center gap-2" id="btnCompleteSale" onclick="submitSale()">
                     <i class="bi bi-printer-fill fs-5"></i>
-                    <span>Complete Sale & Print</span>
+                    <span>{{ __('app.pos.complete_sale') }}</span>
                 </button>
             </div>
         </div>

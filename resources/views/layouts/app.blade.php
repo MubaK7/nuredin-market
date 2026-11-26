@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Management Dashboard') | Nuredin Mini Market</title>
+    <title>@yield('title', __('app.nav.dashboard')) | {{ __('app.auth.market_name') }}</title>
 
     <!-- PWA Manifest & Mobile Meta -->
     <link rel="manifest" href="/manifest.json">
@@ -42,7 +42,7 @@
 
             <!-- Sticky Offline Alert Banner -->
             <div id="offline-sticky-banner" class="alert alert-warning border-0 rounded-0 mb-0 py-2 text-center small fw-semibold d-none" role="alert">
-                <i class="bi bi-wifi-off me-1"></i> Internet disconnected. System running in offline local mode. Sales & counter operations will continue without interruption.
+                <i class="bi bi-wifi-off me-1"></i> {{ __('app.common.offline_banner') }}
             </div>
 
             <!-- Dynamic Body Content -->
@@ -54,10 +54,10 @@
             <!-- Application Footer -->
             <footer class="bg-white border-top py-3 px-4 text-center text-sm-start d-flex flex-column flex-sm-row justify-content-between align-items-center text-secondary small">
                 <div>
-                    &copy; {{ date('Y') }} <strong>Nuredin Mini Market</strong> &middot; Addis Ababa, Ethiopia
+                    &copy; {{ date('Y') }} <strong>{{ __('app.auth.market_name') }}</strong> &middot; {{ __('app.common.addis_ababa') }}, Ethiopia
                 </div>
                 <div class="mt-2 mt-sm-0">
-                    <span class="badge bg-light text-dark border">Version 1.0 (Production-Ready)</span>
+                    <span class="badge bg-light text-dark border">{{ __('app.common.version') }}</span>
                 </div>
             </footer>
         </div>
@@ -68,6 +68,8 @@
 
     <!-- Core App JS -->
     <script>
+        const isAmharic = {{ app()->getLocale() == 'am' ? 'true' : 'false' }};
+
         // Mobile Sidebar Toggle
         const sidebarToggle = document.getElementById('sidebarToggle');
         if (sidebarToggle) {
@@ -84,11 +86,11 @@
             const offlineBanner = document.getElementById('offline-sticky-banner');
             if (navigator.onLine) {
                 if (statusPill) statusPill.className = 'connectivity-pill online';
-                if (statusLabel) statusLabel.textContent = 'Online';
+                if (statusLabel) statusLabel.textContent = isAmharic ? 'መስመር ላይ' : 'Online';
                 if (offlineBanner) offlineBanner.classList.add('d-none');
             } else {
                 if (statusPill) statusPill.className = 'connectivity-pill offline';
-                if (statusLabel) statusLabel.textContent = 'Offline (Local)';
+                if (statusLabel) statusLabel.textContent = isAmharic ? 'ከመስመር ውጭ (Local)' : 'Offline (Local)';
                 if (offlineBanner) offlineBanner.classList.remove('d-none');
             }
         }
@@ -131,12 +133,12 @@
 
             if (theme === 'dark') {
                 icon.className = 'bi bi-sun-fill text-warning fs-6';
-                label.textContent = 'Light Mode';
-                if (btn) btn.title = 'Switch to Daytime Light Mode';
+                label.textContent = isAmharic ? 'ብርሃን ሞድ' : 'Light Mode';
+                if (btn) btn.title = isAmharic ? 'ወደ ብርሃን ሞድ ቀይር' : 'Switch to Daytime Light Mode';
             } else {
                 icon.className = 'bi bi-moon-stars-fill text-warning fs-6';
-                label.textContent = 'Dark Mode';
-                if (btn) btn.title = 'Switch to Evening Dark Mode';
+                label.textContent = isAmharic ? 'ጨለማ ሞድ' : 'Dark Mode';
+                if (btn) btn.title = isAmharic ? 'ወደ ጨለማ ሞድ ቀይር' : 'Switch to Evening Dark Mode';
             }
         }
 
@@ -146,6 +148,7 @@
             document.documentElement.setAttribute('data-theme', nextTheme);
             localStorage.setItem('nuredin_theme', nextTheme);
             updateThemeToggleUI(nextTheme);
+            window.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: nextTheme } }));
         }
 
         // Initialize toggle button state on load
