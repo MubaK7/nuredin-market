@@ -31,7 +31,3 @@ services:
         value: file
       - key: QUEUE_CONNECTION
         value: sync
-    disk:
-      name: market-database
-      mountPath: /var/www/html/database
-      sizeGB: 1
