@@ -6,7 +6,7 @@ services:
     runtime: docker
     plan: free
     region: oregon
-    healthCheckPath: /login
+    healthCheckPath: /health
     autoDeploy: true
     envVars:
       - key: APP_NAME
@@ -18,7 +18,7 @@ services:
       - key: APP_URL
         sync: false
       - key: APP_KEY
-        generateValue: true
+        value: "base64:/M6rpy1rc3bnaeV7dkXMTC7+qUypDU9HWpC6zV+N74s="
       - key: DB_CONNECTION
         value: sqlite
       - key: LOG_CHANNEL

@@ -24,6 +24,11 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
+// Health Check Endpoint (Render & Uptime Monitors)
+Route::get('/health', function () {
+    return response('OK', 200)->header('Content-Type', 'text/plain');
+});
+
 // Language Switcher (English & Amharic)
 Route::get('/lang/{locale}', function ($locale) {
     if (in_array($locale, ['en', 'am'])) {
