@@ -62,18 +62,6 @@
                     <i class="bi bi-box-arrow-in-right me-1"></i> {{ __('app.auth.sign_in_btn') }}
                 </button>
             </form>
-
-            <div class="mt-4 auth-info-box">
-                <div class="small fw-bold text-secondary mb-2"><i class="bi bi-key-fill text-warning me-1"></i> {{ __('app.auth.default_accounts') }}</div>
-                <div class="d-flex justify-content-between small py-1 border-bottom">
-                    <span><strong>{{ __('app.auth.owner') }}:</strong> <code>owner</code></span>
-                    <span>{{ __('app.auth.password') }}: <code>password123</code></span>
-                </div>
-                <div class="d-flex justify-content-between small pt-1">
-                    <span><strong>{{ __('app.auth.cashier') }}:</strong> <code>cashier</code></span>
-                    <span>{{ __('app.auth.password') }}: <code>password123</code></span>
-                </div>
-            </div>
         </div>
     </div>
 </div>
